@@ -1,1 +1,1 @@
-![](media/symnet-logo.png)
+[[media/symnet-logo.png]]
