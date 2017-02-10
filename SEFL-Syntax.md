@@ -16,7 +16,8 @@ SEFL Syntax
 
 ### Instructions
 
-Every instruction occupies one line, empty lines are allowed.
+One instruction per line, empty lines are allowed.
+
 Only single line comments are allowed currently, a comment line starts with a `#`.
 
 - Allocate `lvalue[, size]`, for example: `"IPSrc"`, "`L2` + 15, 100" _if a tag expression is used, the size is mandatory._
