@@ -11,7 +11,9 @@
     * otherwise: 
       * if eval_seq(f,s') yields true or false, then return f with the corresponding value.
       * else check(f,p,s'), i.e. continue execution.
-  * case
+  * case p = q<sub>1</sub> **||** q<sub>2</sub> **||** ... **||** q<sub>m</sub>:
+      * 
+
 
 **eval_seq( f : Formula, s : State) : Formula**
   * case `f` = `AG(f')` or `EG(f')`
