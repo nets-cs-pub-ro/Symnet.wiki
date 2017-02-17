@@ -17,7 +17,7 @@
           * if `f = AF(_)` or `f = AG(_)` and `check(f,q,s)` is **not true**, then return f which is **false**
       * if `f = EF(_)` or `f = EG(_)` return **false** //no branch yielded true//
       * if `f = AF(_)` or `f = AG(_)` return **true** //no branch yielded false//
-  * case p = _ // some instruction//
+  * case p = _ //some instruction//
       * if `f = XY(f')` where X is any path quantifier and Y is any temporal operator, then `check(f',p,s)` //stri temporal part and check formula
       * if `f` contains boolean operators, proceed simiarly to `eval_seq`
       * s' = execute p in state s
