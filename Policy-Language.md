@@ -35,7 +35,7 @@
   * case f which is //atomic// (a SEFL program p)
     * construct complement(p) and execute it in the current state. If there exist successful paths, f is false, otherwise it is true.
 
-**complement(p:Program) : Program **
+** complement(p:Program) : Program **
   * case p = {q<sub>1</sub> **;** q<sub>2</sub> **;** ... **;** q<sub>m</sub>}
     * return {complement(q<sub>1</sub>) **||** complement(q<sub>2</sub>) **||** ... **||** complement(q<sub>m</sub>)}
   * case p = Constrain(v,e) return Constrain(v,complement(e))
