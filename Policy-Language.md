@@ -3,7 +3,7 @@
 ===== Verification algorithm =====
 
 **check(`    f:Formula`    , `    p:Instruction`    , `    s:State`    ) : Formula**
-  * case `    p`     = `    {q<sub>1</sub> **;** q<sub>2</sub> **;** ... **;** q<sub>m</sub>} **;** p<sub>2</sub> **;** ... **;** p<sub>n</sub>`    : 
+  * case `p` = `{q<sub>1</sub> **;** q<sub>2</sub> **;** ... **;** q<sub>m</sub>} **;** p<sub>2</sub> **;** ... **;** p<sub>n</sub>`    : 
     * `    check(f, q<sub>1</sub> **;** q<sub>2</sub> **;** ... **;** q<sub>m</sub> **;** p<sub>2</sub> **;** ... **;** p<sub>n</sub>, s)`     //flattening nested instruction blocks//
   * case `    p`     = `    {q<sub>1</sub> **||** q<sub>2</sub> **||** ... **||** q<sub>m</sub>} **;** p<sub>2</sub> **;** ... **;** p<sub>n</sub>`    : 
     * `    check(f, {q<sub>1</sub> **;** p<sub>2</sub> **;** ... **;** p<sub>n</sub>} **||** {q<sub>2</sub> **;** p<sub>2</sub> **;** ... **;** p<sub>n</sub>} **||** ... **||** {q<sub>m</sub> **;** p<sub>2</sub> **;** ... **;** p<sub>n</sub>}, s)`     //flattening nested instruction blocks//
