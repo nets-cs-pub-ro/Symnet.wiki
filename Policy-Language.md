@@ -13,7 +13,7 @@
       * else check(f,p,s'), i.e. continue execution.
   * case
 
-**eval_seq(f:Formula, s:State):Formula**
+**eval_seq( f : Formula, s : State) : Formula**
   * case f = AG(f') or EG(f')
     * if eval_seq(f',s) is False, then return f which is false.
     * otherwise, if f' is pending, then f would be true in this state if it is true in a next state. Also, if f' is true, we still need to check it in the next state (due to the temporal operator G), which amounts to checking f in the next state. Hence return f which is **pending**.
