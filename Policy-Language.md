@@ -2,7 +2,7 @@
 
 **`check(f:Formula, p:Instruction, s:State) : Formula`**
   * case p = {q<sub>1</sub> **;** q<sub>2</sub> **;** ... **;** q<sub>m</sub>} **;** p<sub>2</sub> **;** ... **;** p<sub>n</sub>: 
-    * check(f, q<sub>1</sub> **;** q<sub>2</sub> **;** ... **;** q<sub>m</sub> **;** p<sub>2</sub> **;** ... **;** p<sub>n</sub>, s) //flattening nested instruction blocks//
+    * check(f, q<sub>1</sub> **;** q<sub>2</sub> **;** ... **;** q<sub>m</sub> **;** p<sub>2</sub> **;** ... **;** p<sub>n</sub>, s) _flattening nested instruction blocks_
   * case p = {q<sub>1</sub> **||** q<sub>2</sub> **||** ... **||** q<sub>m</sub>} **;** p<sub>2</sub> **;** ... **;** p<sub>n</sub>: 
     * `check`(f, {q<sub>1</sub> **;** p<sub>2</sub> **;** ... **;** p<sub>n</sub>} **||** {q<sub>2</sub> **;** p<sub>2</sub> **;** ... **;** p<sub>n</sub>} **||** ... **||** {q<sub>m</sub> **;** p<sub>2</sub> **;** ... **;** p<sub>n</sub>}, s) _flattening nested instruction blocks_
   * case p = p<sub>1</sub> **;** p<sub>2</sub> **;** ... **;** p<sub>n</sub>: 
@@ -15,11 +15,11 @@
       * for each `q` in {q<sub>1</sub>, q<sub>2</sub>, ... , q<sub>m</sub>}
           * if `f = EF(_)` or `f = EG(_)` and `check(f,q,s)` is **true**, then return f which is **true**
           * if `f = AF(_)` or `f = AG(_)` and `check(f,q,s)` is **not true**, then return f which is **false**
-      * if `f = EF(_)` or `f = EG(_)` return **false** //no branch yielded true//
-      * if `f = AF(_)` or `f = AG(_)` return **true** //no branch yielded false//
+      * if `f = EF(_)` or `f = EG(_)` return **false** _no branch yielded true_
+      * if `f = AF(_)` or `f = AG(_)` return **true** _no branch yielded false_
   * case p = _ //some instruction//
-      * if `f = XY(f')` where X is any path quantifier and Y is any temporal operator, then `check(f',p,s)` //stri temporal part and check formula
-      * if `f` contains boolean operators, proceed simiarly to `eval_seq`
+      * if `f = XY(f')` where X is any path quantifier and Y is any temporal operator, then `check(f',p,s)` _strip temporal part and check formula_
+      * if `f` contains boolean operators, proceed similarly to `eval_seq`
       * s' = execute p in state s
       * if s' is a failing state, then return f which is **true**.
       * otherwise return **false**.
@@ -43,7 +43,7 @@
     * if `eval_seq`(f') is true return f which is false.
     * if `eval_seq`(f') is false return f which is true.
     * otherwise return f which is pending.
-  * case f which is //atomic// (a SEFL program p)
+  * case f which is _atomic_ (a SEFL program p)
     * construct `complement(p)` and execute it in the current state. If there exist successful paths, f is false, otherwise it is true.
 
 **complement(p:Program) : Program**
