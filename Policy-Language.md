@@ -1,4 +1,4 @@
-===== Verification algorithm =====
+# Verification algorithm
 
 **check(''f:Formula'', ''p:Instruction'', ''s:State'') : Formula**
   * case ''p'' = ''{q<sub>1</sub> **;** q<sub>2</sub> **;** ... **;** q<sub>m</sub>} **;** p<sub>2</sub> **;** ... **;** p<sub>n</sub>'': 
