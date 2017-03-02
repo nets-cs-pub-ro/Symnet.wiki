@@ -17,6 +17,7 @@ SEFL Syntax
 ### Instructions
 
 One instruction per line, empty lines are allowed.
+//**MP:**De ce? pare restrictiv//
 
 Only single line comments are allowed currently, a comment line starts with a `#`.
 
@@ -28,16 +29,24 @@ Only single line comments are allowed currently, a comment line starts with a `#
     - `lvalue <- arithmetic_constraint | arithmetic_constraint`
     - `lvalue <- arithmetic_constraint & arithmetic_constraint`
     - any permutation of these using proper placing of the parenthesis
+//**MP:** Este necesar simbolul <- ?//
+
 - Exists: `? lvalue`
+//**MP:** Nu-mi amintesc de instructiunea asta.//
+
 - If: `if (constrain_instruction) instruction_block else instruction_block`
 - Create tag: `tag(id, tag_expression)`; `tag(L2, 0)`, `tag(Encap, `L2` - 200)`
 - Instruction blocks:
     - sequential instruction block(basic): `{instructions}`
+//**MP:** Eu as propune `{i1; i2; ... ; in}`. Nu sunt sigur ca am inteles ce propui tu//
     - fork: `f{instructions}`
+//**MP:** Eu as propune `{i1 || i2  ... || in}`//
     - parallel: `p{instructions}`
+//**MP:** Ce face instructiunea parallel?//
 - Destroy tag: `untag(id)`
 - Deallocate: `! lvalue`
+//**MP:** Pentru `Allocate` si `Deallocate`, eu am lasat varianta veche, pt ca nu sunt instructiuni 'standard'. Discutabil dc e bine sau nu// 
 - Fail: `!`
 - Forward: `-> port_id`
 - Noop: `-`
-
+//**MP:** la amandoua ca si mai sus//
