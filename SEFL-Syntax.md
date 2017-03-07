@@ -13,11 +13,10 @@ SEFL Syntax
     - Metadata field
     - + or - and the above ones, no paranthesis; `[`L2` + 100] + "sum" - 10 + ['L3']`
 
-
 ### Instructions
 
 One instruction per line, empty lines are allowed.
-//**MP:**De ce? pare restrictiv//
+<!-- **MP:**De ce? pare restrictiv. R: Altfel trebuie cu ; -->
 
 Only single line comments are allowed currently, a comment line starts with a `#`.
 
@@ -29,24 +28,24 @@ Only single line comments are allowed currently, a comment line starts with a `#
     - `lvalue <- arithmetic_constraint | arithmetic_constraint`
     - `lvalue <- arithmetic_constraint & arithmetic_constraint`
     - any permutation of these using proper placing of the parenthesis
-//**MP:** Este necesar simbolul <- ?//
+<!-- **MP:** Este necesar simbolul <- ? R: Este, altfel whitespace nu ar mai fi nesemnificativ și nu știu dacă e asta o soluție -->
 
 - Exists: `? lvalue`
-//**MP:** Nu-mi amintesc de instructiunea asta.//
+<!-- **MP:** Nu-mi amintesc de instructiunea asta. R: E nouă, e ceva care verifică alocarea. -->
 
 - If: `if (constrain_instruction) instruction_block else instruction_block`
 - Create tag: `tag(id, tag_expression)`; `tag(L2, 0)`, `tag(Encap, `L2` - 200)`
 - Instruction blocks:
     - sequential instruction block(basic): `{instructions}`
-//**MP:** Eu as propune `{i1; i2; ... ; in}`. Nu sunt sigur ca am inteles ce propui tu//
+<!-- **MP:** Eu as propune `{i1; i2; ... ; in}`. Nu sunt sigur ca am inteles ce propui tu R: Asta, da -->
     - fork: `f{instructions}`
-//**MP:** Eu as propune `{i1 || i2  ... || in}`//
+<!-- **MP:** Eu as propune `{i1 || i2  ... || in}` R: Mi se pare dubios de făcut tracking într-un bloc separatorilor - vor apărea și ; și || pentru ca nu toate instrucțiunile vor fi fork-uite -->
     - parallel: `p{instructions}`
-//**MP:** Ce face instructiunea parallel?//
+<!-- Ce face instructiunea parallel? R: De la P4, încă nu e implementată -->
 - Destroy tag: `untag(id)`
 - Deallocate: `! lvalue`
-//**MP:** Pentru `Allocate` si `Deallocate`, eu am lasat varianta veche, pt ca nu sunt instructiuni 'standard'. Discutabil dc e bine sau nu// 
+<!-- **MP:** Pentru `Allocate` si `Deallocate`, eu am lasat varianta veche, pt ca nu sunt instructiuni 'standard'. Discutabil dc e bine sau nu -->
 - Fail: `!`
 - Forward: `-> port_id`
 - Noop: `-`
-//**MP:** la amandoua ca si mai sus//
+<!-- **MP:** la amandoua ca si mai sus R: eu le-am prescurtat pentru concizie si pentru a nu crea impresia unui apel de funcție etc, ca nu sunt in sefl din astea -->
